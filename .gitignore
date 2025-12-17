@@ -1,0 +1,44 @@
+# Python specific
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.env
+
+# IDE specific
+.idea/
+.vscode/
+*.swp
+
+# Project specific
+# Ignore the large trained model file
+mnist_model.pkl
+# Ignore temporary test images (optional, keeping numbered ones if they are examples)
+# But usually we don't want random test uploads
+temp/
+*_temp.png
+
+# Mac OS
+.DS_Store

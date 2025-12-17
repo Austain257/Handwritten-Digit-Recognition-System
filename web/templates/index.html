@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手写数字识别系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-pen-nib"></i> 手写数字识别系统</h1>
+            <p>基于机器学习 (MNIST数据集 + KNN/RandomForest)</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧：图片上传 -->
+            <div class="card upload-section">
+                <h2><i class="fas fa-image"></i> 图片上传识别</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <div class="upload-placeholder">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>点击或拖拽图片到此处</p>
+                    </div>
+                    <img id="previewImage" src="" alt="预览图" hidden>
+                </div>
+                <div class="controls">
+                    <button id="uploadPredictBtn" class="btn primary-btn" disabled>
+                        <i class="fas fa-search"></i> 开始识别
+                    </button>
+                    <button id="clearUploadBtn" class="btn secondary-btn">
+                        <i class="fas fa-trash"></i> 清除
+                    </button>
+                </div>
+                <div class="result-box" id="uploadResult">
+                    <span class="label">识别结果：</span>
+                    <span class="value">--</span>
+                </div>
+            </div>
+
+            <!-- 右侧：手写板 -->
+            <div class="card canvas-section">
+                <h2><i class="fas fa-edit"></i> 手写板识别</h2>
+                <div class="canvas-container">
+                    <canvas id="drawingBoard" width="280" height="280"></canvas>
+                    <div class="canvas-guide">请在方框内书写数字</div>
+                </div>
+                <div class="controls">
+                    <button id="canvasPredictBtn" class="btn primary-btn">
+                        <i class="fas fa-magic"></i> 识别手写
+                    </button>
+                    <button id="clearCanvasBtn" class="btn secondary-btn">
+                        <i class="fas fa-eraser"></i> 清除画板
+                    </button>
+                </div>
+                <div class="result-box" id="canvasResult">
+                    <span class="label">识别结果：</span>
+                    <span class="value">--</span>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Powered by Python & Flask & Scikit-learn</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
